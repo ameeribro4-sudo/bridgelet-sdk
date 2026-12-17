@@ -22,6 +22,16 @@ That makes the claim routes the highest-value target in the API:
 Both therefore carry an explicit, tighter `@Throttle` limit in
 `claims.controller.ts` rather than inheriting the app-wide default.
 
+## No `POST /claims/initiate` route
+
+There is no `POST /claims/initiate` route, so there is no separate throttle to
+configure for it. Claim tokens are minted only as a side effect of
+`POST /accounts`, which is authenticated with an API JWT and covered by the
+app-wide `API_RATE_LIMIT` throttle. The service never re-issues or re-sends a
+token. Requests to `POST /claims/initiate` return `404` and do not touch claim
+state. See
+[`api-reference.md`](./api-reference.md#where-the-claim-token-comes-from).
+
 ## The limits
 
 | Route                 | Limit                                          | Window | Source                                |
